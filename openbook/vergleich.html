@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2f0ee">
+<title>Openbook · Was von deiner Courtage ankommt</title>
+<meta name="description" content="Rechne nach, was von deiner Courtage bei Openbook und bei anderen Maklerpools bei dir ankommt.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vergleich.css">
+</head>
+<body>
+<header class="wrap bar">
+  <a class="wordmark" href="./" aria-label="Openbook Startseite">Openbook</a>
+  <a class="btn" href="termin.html">Startgespräch buchen</a>
+</header>
+
+<main>
+  <section class="wrap vs" id="vergleich">
+    <div class="vs-head">
+      <h1>5&nbsp;%. <em>Keine Monatsgebühr.</em></h1>
+      <form class="inputs" onsubmit="return false">
+        <label for="courtage">Deine Courtage im Jahr</label>
+        <div class="amount"><input id="courtage" type="text" inputmode="numeric" autocomplete="off" value="100.000"><span>€</span></div>
+      </form>
+    </div>
+    <table class="pools" id="pools">
+      <thead>
+        <tr>
+          <th scope="col">Pool</th>
+          <th scope="col" class="l">Pool behält</th>
+          <th scope="col">Dir bleiben</th>
+          <th scope="col">Dein Plus beim Wechsel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="own" data-rate="5">
+          <th scope="row">Openbook</th>
+          <td class="fee"><div class="meter" style="--w:.2451" title="5 % von 100.000 € = 5.000 €"><i></i><span>5&nbsp;%</span></div></td>
+          <td class="net">95.000&nbsp;€</td>
+          <td class="plus"></td>
+        </tr>
+        <tr data-rate="5.9" data-est>
+          <th scope="row">VEMA <small>nach Rückvergütung</small></th>
+          <td class="fee"><div class="meter" style="--w:.2892" title="ca. 5,9 % von 100.000 € = 5.900 €"><i></i><span>ca.&nbsp;5,9&nbsp;%</span></div></td>
+          <td class="net">94.100&nbsp;€</td>
+          <td class="plus">+900&nbsp;€</td>
+        </tr>
+        <tr data-rate="9.1" data-est>
+          <th scope="row">VEMA <small>vor Rückvergütung</small></th>
+          <td class="fee"><div class="meter" style="--w:.4461" title="ca. 9,1 % von 100.000 € = 9.100 €"><i></i><span>ca.&nbsp;9,1&nbsp;%</span></div></td>
+          <td class="net">90.900&nbsp;€</td>
+          <td class="plus">+4.100&nbsp;€</td>
+        </tr>
+        <tr data-rate="9.5" data-est>
+          <th scope="row">DEMV <select aria-label="DEMV-Tarif"><option value="0" selected>Business, 0 €</option><option value="159.8">Premium, 159,80 €</option><option value="359.8">Corporate, 359,80 €</option></select></th>
+          <td class="fee"><div class="meter" style="--w:.4657" title="ca. 9,5 % von 100.000 € = 9.500 €"><i></i><span>ca.&nbsp;9,5&nbsp;%</span></div></td>
+          <td class="net">90.500&nbsp;€</td>
+          <td class="plus">+4.500&nbsp;€</td>
+        </tr>
+        <tr data-rate="10">
+          <th scope="row">Netfonds PRO</th>
+          <td class="fee"><div class="meter" style="--w:.4902" title="10 % von 100.000 € = 10.000 €"><i></i><span>10&nbsp;%</span></div></td>
+          <td class="net">90.000&nbsp;€</td>
+          <td class="plus">+5.000&nbsp;€</td>
+        </tr>
+        <tr data-rate="14.7" data-est>
+          <th scope="row">Jung, DMS &amp; Cie.</th>
+          <td class="fee"><div class="meter" style="--w:.7206" title="ca. 14,7 % von 100.000 € = 14.700 €"><i></i><span>ca.&nbsp;14,7&nbsp;%</span></div></td>
+          <td class="net">85.300&nbsp;€</td>
+          <td class="plus">+9.700&nbsp;€</td>
+        </tr>
+        <tr data-rate="14.1" data-est>
+          <th scope="row">blau direkt <select aria-label="blau-direkt-Lizenz"><option value="199" selected>Starter, 199 €</option><option value="499">X-Partner, 499 €</option><option value="998">Enterprise, 998 €</option></select></th>
+          <td class="fee"><div class="meter" style="--w:.8082" title="ca. 14,1 % von 100.000 € plus 199 € im Monat = 16.488 €"><i></i><span>ca.&nbsp;16,5&nbsp;%</span></div></td>
+          <td class="net">83.512&nbsp;€</td>
+          <td class="plus">+11.488&nbsp;€</td>
+        </tr>
+        <tr data-rate="20">
+          <th scope="row">Netfonds PREMIUM</th>
+          <td class="fee"><div class="meter" style="--w:.9804" title="20 % von 100.000 € = 20.000 €"><i></i><span>20&nbsp;%</span></div></td>
+          <td class="net">80.000&nbsp;€</td>
+          <td class="plus">+15.000&nbsp;€</td>
+        </tr>
+        <tr data-rate="20.4" data-est>
+          <th scope="row">Fonds Finanz</th>
+          <td class="fee"><div class="meter" style="--w:1" title="ca. 20,4 % von 100.000 € = 20.400 €"><i></i><span>ca.&nbsp;20,4&nbsp;%</span></div></td>
+          <td class="net">79.600&nbsp;€</td>
+          <td class="plus">+15.400&nbsp;€</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="vs-foot">
+      <p>Rechenbeispiel mit derselben Courtage bei jedem Pool. „ca.“ = unsere Schätzung aus den Geschäftszahlen 2025, kein Preis des Pools. VEMA vor Rückvergütung, blau direkt mit Starter-Lizenz. Stand 12/2026. <a href="#methodik">Methodik</a></p>
+    </div>
+  </section>
+
+  <section class="wrap notes">
+    <div>
+      <h2 id="methodik">Methodik</h2>
+      <ul>
+        <li>Courtage ist, was die Versicherer für dein Geschäft zahlen. Wir setzen sie bei jedem Pool gleich an, damit die Zeilen vergleichbar sind. Tatsächlich handelt jeder Pool eigene Courtagesätze aus; dein Betrag kann je Pool höher oder niedriger sein.</li>
+        <li>„Pool behält“ ist der Teil der Courtageeinnahmen, den der Pool nicht an Makler auszahlt, plus seine Monatsgebühr, in Prozent deiner Courtage. Das ist eine Rechengröße, kein Preis, den der Pool so nennt.</li>
+        <li>Veröffentlicht sind die Sätze von Netfonds und alle Monatspreise. Werte mit „ca.“ haben wir selbst geschätzt: Courtageeinnahmen des Pools im Geschäftsjahr 2025 abzüglich der Auszahlungen an Makler, als Durchschnitt über alle Makler und Sparten. Dein eigener Vertrag kann abweichen.</li>
+        <li>VEMA: ca. 9,1&nbsp;% vor der Rückvergütung. Für 2025 schüttet VEMA rund 17&nbsp;Mio.&nbsp;€ an ihre Miteigentümer aus, danach sind es ca. 5,9&nbsp;%. Bei VEMA und DEMV zahlt der Versicherer den Poolanteil zum Teil zusätzlich zu deiner Courtage.</li>
+        <li>blau direkt: ca. 14,1&nbsp;% nach der Rohertragsrechnung von Cash., dazu die Lizenz (Starter: 199&nbsp;€ im Monat). Nach eigener Angabe zahlt die Gruppe 80&nbsp;% aus. Lizenzpreise netto, DEMV-Preise mit Umsatzsteuer.</li>
+        <li>Openbook ist in Vorbereitung. 5&nbsp;% ist der geplante Anteil, noch kein Angebot.</li>
+        <li>Stand Dezember 2026. Stimmt ein Wert nicht? <a href="mailto:friedrich@ingo-insurance.com?subject=Openbook%20%E2%80%93%20Vergleich">Schreib uns</a>, wir korrigieren ihn.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Quellen</h2>
+      <ul class="sources">
+        <li><a href="https://www.cash-online.de/cash-hitlisten/maklerpools/hitliste-maklerpools-2026/" rel="noopener">Cash. Hitliste Maklerpools 2026</a></li>
+        <li><a href="https://www.asscompact.de/nachrichten/big-4-im-pool-verbundmarkt-dynamisches-wachstum-strategische-uebernahmen?page=komp" rel="noopener">AssCompact: Pool- und Verbundmarkt</a></li>
+        <li><a href="https://www.vema-eg.de/www/presse/20260714_vema_steigert_umsatz_um_24_prozent" rel="noopener">VEMA: Ergebnis</a> und <a href="https://www.vema-eg.de/www/presse/20261116_gemeinsam_erfolgreich_-_vema_sch%C3%BCttet_17_millionen_euro_an_ihre_mitglieder_aus" rel="noopener">Rückvergütung</a></li>
+        <li><a href="https://www.demv.de/zusammenarbeit/kosten" rel="noopener">DEMV: Kosten</a></li>
+        <li><a href="https://www.netfonds.de/faq" rel="noopener">Netfonds: FAQ</a></li>
+        <li><a href="https://anleihe2023.jungdms.de/wp-content/uploads/2026/06/403-Jung-DMS-Cie.-Pool-GmbH-2025-Unterschrifts-_Blankoexemplar_signed.pdf#page=9" rel="noopener">Jung, DMS &amp; Cie. Pool GmbH: Jahresabschluss 2025</a></li>
+        <li><a href="https://www.blaudirekt.de/lizenzen/" rel="noopener">blau direkt: Lizenzen</a> und <a href="https://www.blaudirekt.de/pressemitteilung/ueber-30-prozent-plus-bei-umsatz-und-rohertrag-blau-direkt-waechst-unter-deutschlands-fuehrenden-maklerpools-am-staerksten/" rel="noopener">Ergebnis</a></li>
+        <li><a href="https://www.fondsfinanz.de/newsroom/pressemitteilungen/fonds-finanz-setzt-wachstumskurs-fort" rel="noopener">Fonds Finanz: Ergebnis</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span>Openbook ist in Vorbereitung. Beispielrechnung, Stand 2.&nbsp;Dezember 2026. Kein Angebot.</span><nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></footer>
+<script src="vergleich.js"></script>
+</body>
+</html>
