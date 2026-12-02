@@ -33,6 +33,10 @@ main>.vs:first-child{border-top:0;padding-block:clamp(28px,5vw,60px) clamp(40px,
 .vs-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 32px;margin-top:14px}
 .vs-foot p{flex:1 1 24ch;max-width:86ch;margin:0;font-size:.72rem;line-height:1.5;color:var(--muted)}
 .vs-foot .method{flex:1 1 24ch;margin-top:0}
+.vs-foot .method summary,.vs-foot .more{font-size:.78rem;line-height:1.55;color:var(--ink);border-bottom:1px solid #b9b3af}
+.vs-foot .more{text-decoration:none}
+.vs-foot .more::after{content:" →"}
+.vs-foot .more:hover,.vs-foot .method summary:hover{color:var(--accent);border-color:var(--accent)}
 .vs-foot:has(.method[open]){align-items:flex-start}
 .vs .btn{white-space:nowrap}
 
