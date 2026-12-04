@@ -160,3 +160,10 @@ footer a:hover{color:var(--ink)}
   .ledger{font-size:.8rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.receipt-comparison thead th,.receipt-comparison td{text-align:right}
+.receipt-comparison :is(th,td){padding-inline:3px}
+.receipt-comparison th:first-child{padding-left:0}
+.receipt-comparison .you td,.receipt-comparison .you th{font-size:1em;font-weight:600}
+.receipt-gain{margin:12px 0 4px;color:var(--accent);font-size:.87rem}
+.receipt-note{margin:0;color:var(--muted);font-size:.74rem;line-height:1.45}
+@media(max-width:440px){.receipt-comparison{font-size:.75rem}.receipt-comparison tbody th{overflow-wrap:anywhere}}
