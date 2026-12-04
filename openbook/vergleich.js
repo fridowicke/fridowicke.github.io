@@ -1,62 +1,36 @@
 (() => {
-  const body = document.querySelector('#pools tbody');
-  const amount = document.getElementById('courtage');
-  if (!body || !amount) return;
-  const rows = [...body.rows];
-  const own = body.querySelector('.own');
-  const best = document.querySelector('[data-best]');
-  const NB = ' ';
-  const MINUS = '−';
-  const MAX = 99999999;
+  const field = document.getElementById('courtage');
+  const previous = document.getElementById('previous');
+  const format = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'});
+  const euros = cents => format.format(cents / 100);
 
-  const num = n => Math.round(Math.abs(n)).toLocaleString('de-DE');
-  const eur = n => num(n) + NB + '€';
-  const pct = (n, est) =>
-    (est ? 'ca.' + NB : '') + n.toLocaleString('de-DE', {maximumFractionDigits: 1}) + NB + '%';
-
-  let courtage = 100000;
-
-  function render() {
-    const data = rows.map((tr, i) => {
-      const plan = tr.querySelector('select');
-      const rate = +tr.dataset.rate;
-      const fee = 12 * (plan ? +plan.value : 0);
-      return {tr, i, rate, fee, est: 'est' in tr.dataset, kept: Math.round(courtage * rate / 100 + fee)};
-    });
-    const base = data.find(d => d.tr === own).kept;
-    const max = Math.max(...data.map(d => d.kept));
-
-    for (const d of data) {
-      const meter = d.tr.querySelector('.meter');
-      meter.style.setProperty('--w', (d.kept / max).toFixed(4));
-      meter.title = pct(d.rate, d.est) + ' von ' + eur(courtage)
-        + (d.fee ? ' plus ' + eur(d.fee) + ' Gebühr im Jahr' : '') + ' = ' + eur(d.kept);
-      meter.querySelector('span').textContent = pct(d.rate + d.fee / courtage * 100, d.est);
-      const net = courtage - d.kept;
-      d.tr.querySelector('.net').textContent = (net < 0 ? MINUS : '') + eur(net);
-      const plus = d.kept - base;
-      d.tr.querySelector('.plus').textContent =
-        d.tr === own ? '' : (plus > 0 ? '+' : plus < 0 ? MINUS : '±') + eur(plus);
-    }
-    if (best) best.textContent = eur(max - base);
-
-    data.sort((a, b) => a.kept - b.kept || a.i - b.i);
-    if (data.some((d, i) => body.rows[i] !== d.tr)) {
-      const focused = document.activeElement;
-      for (const d of data) body.appendChild(d.tr);
-      if (focused && focused !== document.activeElement && body.contains(focused)) focused.focus();
-    }
+  function cents(input) {
+    const value = input.value.trim();
+    if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(value)) return null;
+    const [whole, fraction = ''] = value.replaceAll('.', '').split(',');
+    const amount = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    return Number.isSafeInteger(amount) && amount <= 999999999999 ? amount : null;
   }
 
-  amount.addEventListener('input', () => {
-    const v = parseInt(amount.value.replace(/\D/g, ''), 10);
-    if (!(v > 0)) return;
-    courtage = Math.min(v, MAX);
-    render();
-  });
-  amount.addEventListener('blur', () => { amount.value = num(courtage); });
-  amount.addEventListener('keydown', e => { if (e.key === 'Enter') amount.blur(); });
-  body.addEventListener('change', render);
-
-  render();
+  function update() {
+    const gross = cents(field);
+    const fee = gross === null ? null : Math.round(gross / 20);
+    const net = gross === null ? null : gross - fee;
+    const actual = cents(previous);
+    const invalidPrevious = previous.value.trim() !== '' && actual === null;
+    field.setAttribute('aria-invalid', String(gross === null));
+    previous.setAttribute('aria-invalid', String(invalidPrevious));
+    document.getElementById('error').textContent = gross === null || invalidPrevious
+      ? 'Bitte gib einen Eurobetrag zwischen 0 und 9.999.999.999,99 mit höchstens zwei Nachkommastellen ein, zum Beispiel 1.250,50.' : '';
+    document.getElementById('gross').textContent = gross === null ? '—' : euros(gross);
+    document.getElementById('fee').textContent = fee === null ? '—' : euros(-fee || 0);
+    document.getElementById('net').textContent = net === null ? '—' : euros(net);
+    const showDifference = net !== null && actual !== null;
+    document.getElementById('delta-row').hidden = !showDifference;
+    document.getElementById('delta').textContent = showDifference
+      ? (net > actual ? '+' : '') + euros(net - actual) : '';
+  }
+  field.addEventListener('input', update);
+  previous.addEventListener('input', update);
+  update();
 })();

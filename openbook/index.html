@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="canonical" href="https://openbookpool.de/">
 <meta name="theme-color" content="#f2f0ee">
 <title>Openbook · Der Maklerpool mit offenen Büchern</title>
 <meta name="description" content="Openbook ist ein Maklerpool, der 5 % der Courtage behält und keine Monatsgebühr verlangt. Die Software für dein Büro ist enthalten.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="vergleich.css">
 </head>
 <body>
 <div class="light" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
@@ -24,7 +24,7 @@
       <h1>Der Maklerpool mit <em>offenen Büchern.</em></h1>
       <div class="actions">
         <a class="btn" href="termin.html">Startgespräch buchen</a>
-        <a class="btn ghost" href="vergleich.html">Dein Plus berechnen</a>
+        <a class="btn ghost" href="vergleich.html">Courtage berechnen</a>
       </div>
     </div>
     <div class="keep">
@@ -33,16 +33,15 @@
           <caption>Beispiel: Betriebshaftpflicht, 4.000&nbsp;€ Prämie</caption>
           <tbody>
             <tr><th scope="row">Courtage vom Versicherer</th><td>800,00&nbsp;€</td></tr>
-            <tr class="minus"><th scope="row">Poolgebühr bis ca.&nbsp;20&nbsp;%</th><td>−163,20&nbsp;€</td></tr>
-            <tr class="plus"><th scope="row">Ersparnis mit Openbook</th><td>+123,20&nbsp;€</td></tr>
-            <tr class="you"><th scope="row">Dein Verdienst</th><td>760,00&nbsp;€</td></tr>
+            <tr class="minus"><th scope="row">Openbook-Anteil (5&nbsp;%)</th><td>−40,00&nbsp;€</td></tr>
+            <tr class="you"><th scope="row">Deine Auszahlung</th><td>760,00&nbsp;€</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <section class="wrap points">
+  <section class="wrap points" id="vergleich">
     <div>
       <b>5&nbsp;%</b>
       <h2>Poolanteil</h2>
@@ -54,71 +53,11 @@
       <p>Keine Lizenz, kein Mindestumsatz.</p>
     </div>
     <div>
-      <b>+19&nbsp;%</b>
-      <h2>Mehrertrag</h2>
-      <p>Möglich gegenüber anderen Pools.</p>
+      <b>95&nbsp;%</b>
+      <h2>Dein Anteil</h2>
+      <p>Von der Courtage, die der Versicherer zahlt.</p>
     </div>
   </section>
-
-  <div class="band">
-  <section class="wrap vs" id="vergleich">
-    <div class="vs-head">
-      <h2>Das bleibt dir von 100.000&nbsp;€ Courtage.</h2>
-    </div>
-    <table class="pools">
-      <thead>
-        <tr>
-          <th scope="col">Pool</th>
-          <th scope="col" class="l">Pool behält</th>
-          <th scope="col">Dir bleiben</th>
-          <th scope="col">Dein Plus beim Wechsel</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="own">
-          <th scope="row">Openbook</th>
-          <td class="fee"><div class="meter" style="--w:.2451" title="5 % von 100.000 € = 5.000 €"><i></i><span>5&nbsp;%</span></div></td>
-          <td class="net">95.000&nbsp;€</td>
-          <td class="plus"></td>
-        </tr>
-        <tr>
-          <th scope="row">VEMA</th>
-          <td class="fee"><div class="meter" style="--w:.4461" title="ca. 9,1 % von 100.000 €, vor Rückvergütung an Miteigentümer = 9.100 €"><i></i><span>ca.&nbsp;9,1&nbsp;%</span></div></td>
-          <td class="net">90.900&nbsp;€</td>
-          <td class="plus">+4.100&nbsp;€</td>
-        </tr>
-        <tr>
-          <th scope="row">blau direkt</th>
-          <td class="fee"><div class="meter" style="--w:.8082" title="ca. 14,1 % von 100.000 € plus 199 € im Monat (Starter-Lizenz) = 16.488 €"><i></i><span>ca.&nbsp;16,5&nbsp;%</span></div></td>
-          <td class="net">83.512&nbsp;€</td>
-          <td class="plus">+11.488&nbsp;€</td>
-        </tr>
-        <tr>
-          <th scope="row">Fonds Finanz</th>
-          <td class="fee"><div class="meter" style="--w:1" title="ca. 20,4 % von 100.000 € = 20.400 €"><i></i><span>ca.&nbsp;20,4&nbsp;%</span></div></td>
-          <td class="net">79.600&nbsp;€</td>
-          <td class="plus">+15.400&nbsp;€</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="vs-foot">
-      <details class="method">
-        <summary>„ca.“ = unsere Schätzung. Methodik</summary>
-        <ul>
-          <li>Courtage ist, was die Versicherer für dein Geschäft zahlen. Wir setzen sie bei jedem Pool gleich an, damit die Zeilen vergleichbar sind. Tatsächlich handelt jeder Pool eigene Courtagesätze aus; dein Betrag kann je Pool höher oder niedriger sein.</li>
-          <li>„Pool behält“ ist der Teil der Courtageeinnahmen, den der Pool nicht an Makler auszahlt, plus seine Monatsgebühr, in Prozent deiner Courtage. Das ist eine Rechengröße, kein Preis, den der Pool so nennt.</li>
-          <li>Veröffentlicht sind die Sätze von Netfonds und alle Monatspreise. Werte mit „ca.“ haben wir selbst geschätzt: Courtageeinnahmen des Pools im Geschäftsjahr 2025 abzüglich der Auszahlungen an Makler, als Durchschnitt über alle Makler und Sparten. Dein eigener Vertrag kann abweichen.</li>
-          <li>VEMA: ca. 9,1&nbsp;% vor der Rückvergütung. Für 2025 schüttet VEMA rund 17&nbsp;Mio.&nbsp;€ an ihre Miteigentümer aus, danach sind es ca. 5,9&nbsp;%. Bei VEMA und DEMV zahlt der Versicherer den Poolanteil zum Teil zusätzlich zu deiner Courtage.</li>
-          <li>blau direkt: ca. 14,1&nbsp;% nach der Rohertragsrechnung von Cash., dazu die Lizenz (Starter: 199&nbsp;€ im Monat). Nach eigener Angabe zahlt die Gruppe 80&nbsp;% aus. Lizenzpreise netto, DEMV-Preise mit Umsatzsteuer.</li>
-          <li>Openbook ist in Vorbereitung. 5&nbsp;% ist der geplante Anteil, noch kein Angebot.</li>
-          <li>Stand Dezember 2026. Stimmt ein Wert nicht? <a href="mailto:friedrich@ingo-insurance.com?subject=Openbook%20%E2%80%93%20Vergleich">Schreib uns</a>, wir korrigieren ihn.</li>
-          <li><a href="vergleich.html#methodik">Alle Pools, Tarife und Quellen</a></li>
-        </ul>
-      </details>
-      <a class="more" href="vergleich.html">Alle Pools und Quellen</a>
-    </div>
-  </section>
-  </div>
 
   <section class="wrap tools">
     <h2 class="big">Die Software gibt es kostenlos dazu.</h2>
@@ -189,8 +128,6 @@
           <b>Dezember</b>
           <table>
             <tr><td>Betriebshaftpflicht</td><td>760,00&nbsp;€</td></tr>
-            <tr class="cmp"><th scope="row">Anderswo bis ca.&nbsp;20&nbsp;%</th><td>−163,20&nbsp;€</td></tr>
-            <tr class="cmp plus"><th scope="row">Dein Plus mit Openbook</th><td>+123,20&nbsp;€</td></tr>
             <tr><td>Cyber</td><td>435,10&nbsp;€</td></tr>
             <tr><td>Inhalt</td><td>209,00&nbsp;€</td></tr>
             <tr class="sum"><td>Auszahlung</td><td>1.404,10&nbsp;€</td></tr>
@@ -218,7 +155,7 @@
 
   <section class="wrap contact" id="start">
     <div>
-      <h2 class="big">Hol dir deine <em>Courtage zurück.</em></h2>
+      <h2 class="big">Rechne deinen <em>eigenen Fall durch.</em></h2>
     </div>
     <div class="actions">
       <a class="btn" href="termin.html">Startgespräch buchen</a>
